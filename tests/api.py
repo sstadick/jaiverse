@@ -17,7 +17,7 @@ def main():
     output = subprocess.check_output(["jaic", "-doc_gaps", "modules/bstr"], text=True, cwd=ROOT)
     public = set()
     for row in output.splitlines():
-        path, line, kind, name, documented, _ = row.split("\t")
+        path, line, kind, name, documented, _ = row.split("\t", 5)
         if documented != "1":
             raise SystemExit(f"{path}:{line} missing documentation for {name or kind}")
         if name:

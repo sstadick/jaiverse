@@ -1,5 +1,5 @@
 // A separator predicate receives a Unicode scalar or U+FFFD for malformed input.
-Predicate :: (cp: int) -> bool;
+Predicate :: #type (cp: int) -> bool;
 
 // Unicode White_Space. Includes NBSP and ideographic space, excludes U+200B.
 is_whitespace :: (cp: int) -> bool {

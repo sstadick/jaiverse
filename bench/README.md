@@ -1,7 +1,9 @@
 # Comparing bstr implementations
 
 [Measured results and raw data](results/2026-12-18/README.md) cover one
-x86-64 machine. For NEON throughput, run the benchmarks on native ARM64.
+x86-64 machine running Jacket 0.40.0. To reproduce those measurements or
+verify their source hashes, use [Jaiverse v0.40.0](https://github.com/sstadick/jaiverse/tree/v0.40.0)
+with that toolchain. For NEON throughput, run the benchmarks on native ARM64.
 `jacket bench -E 'module(bstr)'` runs the shorter, Jai-only development suite.
 
 ## Compare against Jacket

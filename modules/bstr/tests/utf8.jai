@@ -123,12 +123,13 @@ unicode_fields_and_trimming :: () {
     expect_equal(trim("\xFF x \xFF"), "\xFF x \xFF");
     expect_equal(trim_start(" x "), "x ");
     expect_equal(trim_end(" x　"), " x");
-    expect_equal(trim_with("\xE2\x98x\xFF", separator), "x");
+    is_separator: Predicate = separator;
+    expect_equal(trim_with("\xE2\x98x\xFF", is_separator), "x");
     expect_equal(trim_start_with(",abc,", separator), "abc,");
     expect_equal(trim_end_with(",abc,", separator), ",abc");
     expect(!is_whitespace(0x200B) && !is_whitespace(0xFEFF));
     check_parts(fields(" \x0Bα \xFF　beta\r\n"), .["α", "\xFF", "beta"]);
-    check_parts(fields_with(",a\xE2\x98b,,", separator), .["a", "b"]);
+    check_parts(fields_with(",a\xE2\x98b,,", is_separator), .["a", "b"]);
     check_parts(fields(" 　\t"), .[]);
     check_parts(fields(""), .[]);
     check_parts(fields_with(",,,", separator), .[]);

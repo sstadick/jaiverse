@@ -1,6 +1,6 @@
 # Testing Jaiverse
 
-Run these commands from the repository root with Jacket 0.40.0.
+Run these commands from the repository root with Jacket 0.46.1.
 
 ```sh
 jacket test
@@ -26,8 +26,9 @@ documentation coverage, supply both source directories.
 python3 tests/api.py --goose /path/to/goose-bstr --mojo /path/to/mojo-bstr
 ```
 
-With `wasm-ld` on the path and Node 24, run the portable `bstr` tests with
-the [WASI runner](wasi.cjs).
+For the portable `bstr` tests, use Node 24 and put `wasm-ld` 22 on your
+path. The [WASI runner](wasi.cjs) loads Wasm64 binaries. With `wasm-ld`
+18, Node can reject the indirect calls before any tests run.
 
 ```sh
 jacket test -E 'module(bstr)' --no-doc --os wasm --runner "node $PWD/tests/wasi.cjs" -- -o
@@ -36,14 +37,16 @@ jacket test -E 'module(bstr)' --no-doc --os wasm --runner "node $PWD/tests/wasi.
 ## ARM64 and NEON
 
 ARM64 builds use NEON automatically. On an ARM64 machine use `jacket test`
-and `jacket bench -E 'module(bstr)'`. On Linux with an AArch64 cross compiler,
-its sysroot and QEMU user mode, you can check the optimized ARM64 code from
-another architecture.
+and `jacket bench -E 'module(bstr)'`. To type-check the examples for Apple
+silicon from another platform, run `jacket check -target aarch64-apple-darwin -no_dce`.
+
+On Linux with an AArch64 cross compiler, its sysroot and QEMU user mode,
+you can run the optimized ARM64 tests for both modules.
 
 ```sh
 target=aarch64-unknown-linux-gnu
 runner="qemu-aarch64 -cpu cortex-a72 -L /usr/aarch64-linux-gnu"
-jacket test -E 'module(bstr)' --no-doc --target "$target" --runner "$runner" -- -o
+jacket test --no-doc --target "$target" --runner "$runner" -- -o
 python3 tests/differential.py --target "$target" --runner "$runner"
 ```
 

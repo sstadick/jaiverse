@@ -5,7 +5,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parents[1] / "target/doc-site"
+SITE = Path(__file__).resolve().parents[1] / "target/out/doc"
 
 
 class Docs(SimpleHTTPRequestHandler):
@@ -23,7 +23,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if not (SITE / ".jacket-doc").is_file():
-        parser.error("run 'jacket doc' to build target/doc-site first")
+        parser.error("run 'jacket doc' to build target/out/doc first")
     handler = partial(Docs, directory=str(SITE))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"Serving Jaiverse at http://127.0.0.1:{server.server_port}/", flush=True)
