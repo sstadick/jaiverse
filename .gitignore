@@ -1,0 +1,10 @@
+/target/
+/bytes
+/io
+/examples/bytes
+/examples/bytes.exe
+/examples/io
+/examples/io.exe
+/examples/example_output.txt
+**/__pycache__/
+/.ruff_cache/

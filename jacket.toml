@@ -1,0 +1,19 @@
+[project]
+entry = [
+    "examples/bytes.jai",
+    "examples/io.jai",
+]
+import_path = ["modules"]
+
+[toolchain]
+version = "0.40.0"
+
+[test]
+paths = [
+    "modules/bstr",
+    "modules/io"
+]
+
+[doc]
+path = "modules"
+name = "Jaiverse"

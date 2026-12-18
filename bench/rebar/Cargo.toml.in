@@ -1,0 +1,27 @@
+# Copied to the scratch memchr tree so both Rust engines use its timer.
+[package]
+name = "bstr-rebar"
+version = "1.13.1"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "=1.0.100"
+bstr = "=1.13.1"
+memchr = "=2.8.3"
+shared = { path = "../../shared" }
+
+[[bin]]
+name = "main"
+path = "bstr.rs"
+
+[[bin]]
+name = "operations"
+path = "bench_bytes.rs"
+
+[profile.release]
+debug = true
+codegen-units = 1
+lto = "fat"

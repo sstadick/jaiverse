@@ -1,0 +1,9 @@
+Jaiverse bstr is a Jai port of Seth Stadick's goose-bstr and mojo-bstr.
+The byte-string and UTF-8 semantics follow Andrew Gallant's bstr 1.13.1.
+The substring search uses ideas and byte ranks from memchr 2.8.3 via
+goose-bstr. Their MIT copyright notices are included in LICENSE.
+
+https://github.com/sstadick/goose-bstr
+https://github.com/sstadick/mojoverse/tree/main/packages/mojo-bstr
+https://github.com/BurntSushi/bstr
+https://github.com/BurntSushi/memchr
