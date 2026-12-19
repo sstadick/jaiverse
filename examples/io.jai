@@ -13,12 +13,12 @@ main :: () {
     assert(ok_writer, "Failed to open file: %\n", EXAMPLE_OUT);
     defer writer_free(*writer);
 
-    reader_ok: bool = true;
+    reader_ok: bool;
     for lines(*reader, *reader_ok) {
         written := write_line(*writer, it);
         assert(written, "Failed to write %", EXAMPLE_OUT);
-
     }
+    assert(reader_ok, "Error when reading from: %", EXAMPLE_IN);
 
     closed := writer_close(*writer);
     assert(closed, "Failed to flush or close %", EXAMPLE_OUT);

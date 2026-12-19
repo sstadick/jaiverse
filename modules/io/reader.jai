@@ -101,14 +101,17 @@ read_line :: (r: *BufferedReader) -> (success: bool, has_line: bool, line: strin
     }
 }
 
-// Iterate over the liens in the reader.
+// Iterate over the lines in the reader.
 //
-// Note that there is no guarntee around the lifetime of the `line` outside
-// of each loop iteration.
+// Note that there is no guarantee around the lifetime of the `line` outside
+// of each loop iteration. Use `copy_string` if needed.
 //
-// Check the `reader_ok` for errors after loop termiantion. If an error was hit
+// Check the `reader_ok` for errors after loop termination. If an error was hit
 // it will be recorded there and the loop will have broken early.
+//
+// This requires the whole `io` namespace to be either impported or `using`.
 lines :: (r: *BufferedReader, reader_ok: *bool) -> LineReader {
+    reader_ok.* = true;
     return .{ r, reader_ok };
 }
 
@@ -118,12 +121,13 @@ LineReader :: struct {
 }
 
 for_expansion :: (lr: *LineReader, body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
+    #assert flags == 0 "lines iterates forward by value";
     line_count := 0;
     while true {
         defer line_count += 1;
         ok, has_line, line := read_line(lr.reader);
         if !ok {
-            lr.reader_ok.* = true;
+            lr.reader_ok.* = false;
             break;
         }
         if !has_line break;
