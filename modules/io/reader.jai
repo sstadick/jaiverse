@@ -101,6 +101,39 @@ read_line :: (r: *BufferedReader) -> (success: bool, has_line: bool, line: strin
     }
 }
 
+// Iterate over the liens in the reader.
+//
+// Note that there is no guarntee around the lifetime of the `line` outside
+// of each loop iteration.
+//
+// Check the `reader_ok` for errors after loop termiantion. If an error was hit
+// it will be recorded there and the loop will have broken early.
+lines :: (r: *BufferedReader, reader_ok: *bool) -> LineReader {
+    return .{ r, reader_ok };
+}
+
+LineReader :: struct {
+    reader: *BufferedReader;
+    reader_ok: *bool;
+}
+
+for_expansion :: (lr: *LineReader, body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
+    line_count := 0;
+    while true {
+        defer line_count += 1;
+        ok, has_line, line := read_line(lr.reader);
+        if !ok {
+            lr.reader_ok.* = true;
+            break;
+        }
+        if !has_line break;
+        it := line;
+        it_index := line_count;
+        #scope_bind(iterators)(it, it_index);
+        #insert,scope(body_scope) body;
+    }
+}
+
 #scope_file
 Bstr :: #import "bstr";
 
