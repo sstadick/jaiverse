@@ -17,3 +17,5 @@ paths = [
 [doc]
 path = "modules"
 name = "Jaiverse"
+description = "Jai modules for byte strings and buffered file I/O."
+home = "docs/index.md"

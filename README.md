@@ -3,6 +3,8 @@
 Jai modules for working with byte strings and files. Both modules accept
 embedded NULs and invalid UTF-8.
 
+[API documentation](https://sstadick.github.io/jaiverse/) · [Playground](https://sstadick.github.io/jaiverse/playground)
+
 | Module | What it does | Dependencies | Example |
 | --- | --- | --- | --- |
 | [`bstr`](modules/bstr/README.md) | Search, split and replace bytes, validate UTF-8 and convert text | Standard modules only | [Parse records](examples/bytes.jai) |
@@ -121,6 +123,9 @@ the next read if you need to keep it, and `free` the copy when you're done.
 For a `bstr`-only program, see [`bytes.jai`](examples/bytes.jai).
 
 ## Develop Jaiverse
+
+The [hosted docs](https://sstadick.github.io/jaiverse/) follow `main` and
+can include changes newer than the latest release.
 
 From the root of this repository, run the examples, tests and API docs
 with Jacket 0.46.1.

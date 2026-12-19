@@ -1,0 +1,70 @@
+name: Publish documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/docs.yml'
+      - 'docs/**'
+      - 'modules/**'
+      - 'jacket.toml'
+      - 'tools/build_pages.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Jacket and its browser compiler
+        shell: bash
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("jacket.toml", "rb"))["toolchain"]["version"])')
+          cd "$RUNNER_TEMP"
+          release="https://github.com/matteopolak/jacket/releases/download/v$version"
+          curl -fsSL --retry 3 "$release/jacket-linux-x64.tar.gz" -o jacket.tar.gz
+          curl -fsSL --retry 3 "$release/jacket-docs-$version.tar.gz" -o docs.tar.gz
+          sha256sum --check <<'SUMS'
+          b442f836a484ce153de23fa980b4797cf4c9ff5c48ed703bc3cdc54f1252cddd  jacket.tar.gz
+          1e054697dcfe49c96b2206c9190d5862b512c97b5985777343592af9312087e3  docs.tar.gz
+          SUMS
+          tar -xzf jacket.tar.gz
+          tar -xzf docs.tar.gz ./runtime
+          echo "$RUNNER_TEMP/jacket-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Check documentation links and run examples
+        run: jacket doc
+
+      - name: Build the site with the playground
+        run: python3 tools/build_pages.py "$RUNNER_TEMP/runtime"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: target/pages
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

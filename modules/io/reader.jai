@@ -101,26 +101,42 @@ read_line :: (r: *BufferedReader) -> (success: bool, has_line: bool, line: strin
     }
 }
 
-// Iterate over the lines in the reader.
+// Iterate over borrowed lines from the reader's current position.
 //
-// Note that there is no guarantee around the lifetime of the `line` outside
-// of each loop iteration. Use `copy_string` if needed.
+// Import `io` with `#import "io";` or bring the module into scope with
+// `using` so the loop can find [for_expansion]. Copy a line with `copy_string`
+// before the next iteration if you need to keep it. Free the copy when done.
 //
-// Check the `reader_ok` for errors after loop termination. If an error was hit
-// it will be recorded there and the loop will have broken early.
+// A read error ends the loop and sets `reader_ok` to false. Check it after
+// the loop to distinguish a read error from the end of the file.
 //
-// This requires the whole `io` namespace to be either impported or `using`.
+// ```jai
+// opened, reader := reader_open(#file);
+// assert(opened);
+// defer reader_free(*reader);
+//
+// reader_ok: bool;
+// count := 0;
+// for line, index: lines(*reader, *reader_ok) {
+//     assert(index == count);
+//     count += 1;
+// }
+// assert(reader_ok && count > 0);
+// ```
 lines :: (r: *BufferedReader, reader_ok: *bool) -> LineReader {
     reader_ok.* = true;
     return .{ r, reader_ok };
 }
 
+// The iterator returned by [lines]. Keep the reader and status flag alive
+// until the loop finishes.
 LineReader :: struct {
     reader: *BufferedReader;
     reader_ok: *bool;
 }
 
-for_expansion :: (lr: *LineReader, body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
+// Iterate over [lines] by value, with an optional zero-based line index.
+for_expansion :: (lr: *LineReader, body: Code, flags: For_Flags, iterators: Loop_Scope, body_scope: Loop_Scope) #expand {
     #assert flags == 0 "lines iterates forward by value";
     line_count := 0;
     while true {
@@ -140,6 +156,9 @@ for_expansion :: (lr: *LineReader, body: Code, flags: For_Flags, iterators: Scop
 
 #scope_file
 Bstr :: #import "bstr";
+
+// Jacket 0.46.1 tries to link the built-in Scope to a missing API page.
+Loop_Scope :: Scope;
 
 reader_fill :: (r: *BufferedReader) -> (success: bool, total_read: s64) {
     array_resize(*r.buffer, r.capacity);
