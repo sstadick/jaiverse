@@ -15,7 +15,7 @@ def main():
     parser.add_argument("runtime", type=Path, help="runtime/ from the Jacket docs archive")
     args = parser.parse_args()
 
-    # Jacket 0.46.1 rejects project import paths in its browser test runner.
+    # Jacket rejects project import paths in its browser test runner.
     # The workflow runs the examples with plain 'jacket doc' before this build.
     subprocess.run(
         [
@@ -31,7 +31,7 @@ def main():
         check=True,
     )
 
-    # Jacket 0.46.1 appends absolute paths to source links and example comments.
+    # Jacket appends absolute paths to source links and example comments.
     # Root-relative links in the Markdown home page also need the Pages prefix.
     for path in [*SITE.rglob("*.html"), *SITE.rglob("*.json")]:
         text = path.read_text(encoding="utf-8")

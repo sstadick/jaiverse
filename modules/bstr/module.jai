@@ -19,7 +19,7 @@
 #scope_module
 #import "Basic";
 #import "Extensions/SIMD";
-Search :: #import "Extensions/Byte_Search";
+Search :: #import "Extensions/Text";
 
 has_avx2 :: inline () -> bool {
     #if CPU == .X64 return !#compile_time && cpu_features().avx2;

@@ -36,8 +36,8 @@ jobs:
           curl -fsSL --retry 3 "$release/jacket-linux-x64.tar.gz" -o jacket.tar.gz
           curl -fsSL --retry 3 "$release/jacket-docs-$version.tar.gz" -o docs.tar.gz
           sha256sum --check <<'SUMS'
-          b442f836a484ce153de23fa980b4797cf4c9ff5c48ed703bc3cdc54f1252cddd  jacket.tar.gz
-          1e054697dcfe49c96b2206c9190d5862b512c97b5985777343592af9312087e3  docs.tar.gz
+          4971766baa0892e6d9f41ae96a72f471f4b2ccb919127f4ef1904e92ec9ecff5  jacket.tar.gz
+          fe9bb2101e0841db29633daa55fc3b62b1b08dd542d85a91a249f3b78c5c361e  docs.tar.gz
           SUMS
           tar -xzf jacket.tar.gz
           tar -xzf docs.tar.gz ./runtime

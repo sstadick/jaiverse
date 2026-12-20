@@ -90,6 +90,6 @@ main :: () {
             if mode == "find-not-set" measure(h, n, iterations, "find-not-set");
             else if mode == "rfind-not-set" measure(h, n, iterations, "rfind-not-set");
             else assert(false, "unknown mode");
-        } else assert(false, "stock Byte_Search has no inverted byte set operation");
+        } else assert(false, "Extensions/Text has no inverted byte set operation");
     }
 }

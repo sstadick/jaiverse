@@ -6,17 +6,18 @@ Cursor :: struct(State: Type) {
 
 // Iterate by value, with an optional zero-based index. Use [rfind_iter] or
 // [rsplit_str] to match from the right.
-for_expansion :: (values: Cursor($State), body: Code, flags: For_Flags) #expand {
+for_expansion :: (values: Cursor($State), body: Code, flags: For_Flags, iterators: Loop_Scope, body_scope: Loop_Scope) #expand {
     #assert flags == 0 "bstr cursors iterate by value in the selected direction";
     cursor := values;
     index := 0;
     while true {
         value, more := next(*cursor);
         if !more break;
-        `it := value;
-        `it_index := index;
+        it := value;
+        it_index := index;
         index += 1;
-        #insert body;
+        #scope_bind(iterators)(it, it_index);
+        #insert,scope(body_scope) body;
     }
 }
 
@@ -192,6 +193,9 @@ next :: inline (c: *Lines) -> string, bool {
 
 #scope_module
 UNLIMITED :: 0x7fff_ffff_ffff_ffff;
+
+// Use a private alias because jacket doc has no page for the built-in Scope.
+Loop_Scope :: Scope;
 
 Match_State :: struct {
     text: string;

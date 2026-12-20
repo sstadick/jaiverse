@@ -32,5 +32,5 @@ to add a Jacket dependency or copy the modules into your project.
 The reference follows [main](https://github.com/sstadick/jaiverse).
 For a specific toolchain, see the [tagged releases](https://github.com/sstadick/jaiverse/releases).
 
-The playground runs [Jacket 0.46.1](https://github.com/matteopolak/jacket/tree/v0.46.1)
-in your browser. [Compiler license](https://github.com/matteopolak/jacket/blob/v0.46.1/LICENSE)
+The playground runs [Jacket 0.47.0](https://github.com/matteopolak/jacket/tree/v0.47.0)
+in your browser. [Compiler license](https://github.com/matteopolak/jacket/blob/v0.47.0/LICENSE)

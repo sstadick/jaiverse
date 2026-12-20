@@ -1,6 +1,6 @@
 // The unmodified Jacket module, called with the same arguments as bstr.
 // Keep this adapter independent of the implementation being compared.
-Stock :: #import "Extensions/Byte_Search";
+Stock :: #import "Extensions/Text";
 
 Finder :: Stock.Finder;
 FinderReverse :: Stock.Finder;

@@ -2,7 +2,7 @@
 
 A Jai `string` is a pointer and a byte count. This module accepts any such byte
 sequence, including NULs, partial code points and invalid UTF-8. It depends
-only on the standard modules shipped with Jacket 0.46.1.
+only on the standard modules shipped with Jacket 0.47.0.
 
 ```jai
 #import "Basic";

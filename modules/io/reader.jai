@@ -157,7 +157,7 @@ for_expansion :: (lr: *LineReader, body: Code, flags: For_Flags, iterators: Loop
 #scope_file
 Bstr :: #import "bstr";
 
-// Jacket 0.46.1 tries to link the built-in Scope to a missing API page.
+// Use a private alias because jacket doc has no page for the built-in Scope.
 Loop_Scope :: Scope;
 
 reader_fill :: (r: *BufferedReader) -> (success: bool, total_read: s64) {

@@ -1,6 +1,6 @@
 # Testing Jaiverse
 
-Run these commands from the repository root with Jacket 0.46.1.
+Run these commands from the repository root with Jacket 0.47.0.
 
 ```sh
 jacket test

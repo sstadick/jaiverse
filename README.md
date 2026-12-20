@@ -17,11 +17,14 @@ Use the release that matches your toolchain. Run `jacket version` to check it.
 
 | Jacket / jaic | Jaiverse |
 | --- | --- |
+| `0.47.0` | [`v0.47.0`](https://github.com/sstadick/jaiverse/releases/tag/v0.47.0) |
 | `0.46.1` | [`v0.46.1`](https://github.com/sstadick/jaiverse/releases/tag/v0.46.1) |
 | `0.40.0` | [`v0.40.0`](https://github.com/sstadick/jaiverse/releases/tag/v0.40.0) |
 
-The commands below use Jacket 0.46.1. For Jacket 0.40.0, replace
-`v0.46.1` with `v0.40.0` and omit `--min-release-age 0`.
+The commands below use Jacket 0.47.0. For an older toolchain, substitute
+the matching Jaiverse tag from the table. On Jacket 0.40.0, also omit
+`--min-release-age 0`.
+
 Run the commands from your application's root directory. To start a new
 project, run these first.
 
@@ -41,7 +44,7 @@ waiting period.
 To use **both modules**, run the following once.
 
 ```sh
-jacket dep add sstadick/jaiverse@v0.46.1 --module modules/io --min-release-age 0
+jacket dep add sstadick/jaiverse@v0.47.0 --module modules/io --min-release-age 0
 jacket dep check
 ```
 
@@ -50,15 +53,16 @@ parent directory to the import path, so `io` and `bstr` are both available
 from one checkout. If you only need **`bstr`**, use this command instead.
 
 ```sh
-jacket dep add sstadick/jaiverse@v0.46.1 --module modules/bstr --min-release-age 0
+jacket dep add sstadick/jaiverse@v0.47.0 --module modules/bstr --min-release-age 0
 ```
 
-If you already have Jaiverse installed and are upgrading to Jacket 0.46.1,
-update the existing pin. Use the dependency name in `jacket.toml` if you
-chose a different name.
+If you're upgrading an existing project to Jacket 0.47.0, set
+`version = "0.47.0"` under `[toolchain]` in your project's `jacket.toml`
+if it pins an older version. Then update the Jaiverse dependency.
+Use the dependency name in `jacket.toml` if you chose a different name.
 
 ```sh
-jacket dep update jaiverse --to v0.46.1 --min-release-age 0
+jacket dep update jaiverse --to v0.47.0 --min-release-age 0
 jacket dep check
 ```
 
@@ -73,7 +77,7 @@ with its path and skip the clone. Copy the complete module directories,
 including their licenses and notices.
 
 ```sh
-git clone --depth 1 --branch v0.46.1 https://github.com/sstadick/jaiverse.git ../jaiverse
+git clone --depth 1 --branch v0.47.0 https://github.com/sstadick/jaiverse.git ../jaiverse
 mkdir -p modules
 cp -R ../jaiverse/modules/bstr modules/
 cp -R ../jaiverse/modules/io modules/
@@ -128,7 +132,7 @@ The [hosted docs](https://sstadick.github.io/jaiverse/) follow `main` and
 can include changes newer than the latest release.
 
 From the root of this repository, run the examples, tests and API docs
-with Jacket 0.46.1.
+with Jacket 0.47.0.
 
 ```sh
 jacket run examples/bytes.jai

@@ -85,10 +85,11 @@ records revisions, flags, tool versions, CPU, source hashes and binary hashes.
 
 ## What is timed
 
-- **Jai** uses Jacket 0.40.0 with `-o`. **Jacket** builds the same runners
-  with `STOCK` defined. [The adapter](stock.jai) calls the shipping
-  `Extensions/Byte_Search` routines directly. Parsing and input setup take
-  place outside the timer.
+- **Jai** uses the project's pinned Jacket version with `-o`. **Jacket**
+  builds the same runners with `STOCK` defined. [The adapter](stock.jai)
+  calls `Extensions/Text` on Jacket 0.47.0. The archived results used
+  `Extensions/Byte_Search` on 0.40.0. Parsing and input setup take place
+  outside the timer.
 - **Goose** uses `goose --standalone -O2` followed by `clang -O3`. **Mojo**
   uses `mojo build -O3`. Both run their own search and Rebar implementations.
 - **Rust bstr** runs bstr 1.13.1. The [Rebar adapter](rebar/bstr.rs) calls
